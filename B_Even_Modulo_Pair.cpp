@@ -1,32 +1,34 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int t;
-    cin >> t;
-
-    while(t--) {
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int tt;
+    cin >> tt;
+    while (tt--)
+    {
         int n;
         cin >> n;
-
-        vector<long long> a(n);
-        for(int i = 0; i < n; i++)
-            cin >> a[i];
-
-        bool found = false;
-
-        for(int i = 1; i < n; i++) {
-            if((a[i] - a[0]) % 2 == 0) {
-                cout << a[0] << " " << a[i] << "\n";
-                found = true;
-                break;
-            }
+        vector<int> v(n);
+        for (int i = 0; i < n; i++){
+            cin >> v[i];
         }
+        pair<int, int> ans = {0, 0};
+        bool flag = false;
+        for(int i = 0; i < n; i++){
+            for(int j = i+1; j < n; j++){
+                int a = v[j]%v[i];
+                if(a % 2 == 0){
+                    ans = {v[i], v[j]};
+                    flag = true;
+                    break;
+                }
+            }
 
-        if(!found)
-            cout << -1 << "\n";
+        }
+        if(flag) cout << ans.first << " " << ans.second << "\n";
+        else cout << -1 << "\n";
     }
 }
